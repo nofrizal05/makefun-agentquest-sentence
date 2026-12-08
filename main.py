@@ -17,6 +17,9 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Gate guard: one sentence, UTF-8 text of 1 to 240 characters.
+    assert 1 <= len(SENTENCE) <= 240
+    assert SENTENCE.endswith(".") and SENTENCE.count(".") == 1
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(SENTENCE, encoding="utf-8")
